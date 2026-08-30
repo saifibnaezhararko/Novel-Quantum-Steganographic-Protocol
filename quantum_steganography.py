@@ -32,33 +32,37 @@ class QuantumSteganography:
     def encrypt_char(self, char: str, position: int) -> str:
         """
         Encrypt character with rotating key
-        
+
         Args:
             char: Character to encrypt
             position: Position in message (used for key rotation)
-            
+
         Returns:
             7-bit binary string of encrypted character
         """
         rotation = position % len(self.key)
         rotated = self.key[rotation:] + self.key[:rotation]
-        key_val = int(rotated, 2)
+        # Take only 7 bits to match character size
+        key_bits = rotated[:7] if len(rotated) >= 7 else rotated.ljust(7, '0')
+        key_val = int(key_bits, 2)
         return format(ord(char) ^ key_val, "07b")
 
     def decrypt_bitstring(self, bitstring: str, position: int) -> str:
         """
         Decrypt bitstring to character
-        
+
         Args:
             bitstring: 7-bit encrypted binary string
             position: Position in message (for key rotation)
-            
+
         Returns:
             Decrypted character
         """
         rotation = position % len(self.key)
         rotated = self.key[rotation:] + self.key[:rotation]
-        key_val = int(rotated, 2)
+        # Take only 7 bits to match character size
+        key_bits = rotated[:7] if len(rotated) >= 7 else rotated.ljust(7, '0')
+        key_val = int(key_bits, 2)
         return chr(int(bitstring, 2) ^ key_val)
 
     def generate_hmac(self, message: str) -> str:

@@ -28,12 +28,12 @@ def main():
 
     # Configuration
     config = ProtocolConfig(
-        target_key_bits=40,
-        max_iterations=1500,
+        target_key_bits=500,    # More measurements for better statistics
+        max_iterations=2000,
         final_key_length=7,
-        purification_rounds=2,
-        basis_mix_ratio=0.6,
-        chsh_threshold=2.0,
+        purification_rounds=1,
+        basis_mix_ratio=0.75,   # High ratio for mixed-basis measurements
+        chsh_threshold=2.1,
         qber_threshold=0.12,
         fidelity_threshold=0.85
     )
